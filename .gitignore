@@ -1,0 +1,6 @@
+# Environment files and virtual environment files
+.env
+webhook_venv/
+*.pyc
+# Data
+*.bin

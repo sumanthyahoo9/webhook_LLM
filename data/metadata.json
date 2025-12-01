@@ -1,0 +1,17 @@
+[
+  {
+    "text": "\"\"\"\nThe main SimCLR module for data understanding\n\"\"\"\nimport torch\nimport torch.nn as nn\nimport torch.nn.functional as F\nimport torchvision.models as models\n\n# ResNet encoder with projection head for SimCLR\nclass SimCLR(nn.Module):\n    \"\"\"\n    The main SimCLR module for pre-training\n    \"\"\"\n    def __init__(self, feature_dim=128):\n        \"\"\"\n        Constructor\n        \"\"\"\n        super().__init__()\n        \n        # Use ResNet50 as the encoder backbone, adapt for 96x96 images\n        resnet =",
+    "file_path": "simclr_module.py",
+    "chunk_id": 0
+  },
+  {
+    "text": " models.resnet50(pretrained=False)\n        self.encoder = nn.Sequential(*list(resnet.children())[:-1])\n        \n        # Projection head\n        self.projector = nn.Sequential(\n            nn.Linear(2048, 512),\n            nn.ReLU(),\n            nn.Linear(512, feature_dim)\n        )\n        \n    def forward(self, x):\n        \"\"\"\n        Forward pass\n        \"\"\"\n        # Get embeddings from the encoder\n        print(f\"The input shape is {x.shape}\")\n        h = self.encoder(x)\n        h = torch.",
+    "file_path": "simclr_module.py",
+    "chunk_id": 1
+  },
+  {
+    "text": "flatten(h, start_dim=1)\n        \n        # Project embeddings to the space where contrastive loss is applied\n        z = self.projector(h)\n        \n        # Normalize the projection (important for contrastive loss)\n        z = F.normalize(z, dim=1)\n        \n        return h, z",
+    "file_path": "simclr_module.py",
+    "chunk_id": 2
+  }
+]
