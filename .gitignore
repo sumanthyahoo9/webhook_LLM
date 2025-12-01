@@ -2,5 +2,6 @@
 .env
 webhook_venv/
 *.pyc
+.DS_Store
 # Data
 *.bin
